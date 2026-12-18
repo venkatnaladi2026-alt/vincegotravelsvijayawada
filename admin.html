@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#06152a">
+  <title>Admin Dashboard | Vince Go Travels</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root { --navy: #06152a; --panel: #0d2542; --gold: #f6c52e; --white: #f8f9fc; --muted: #a9b8cc; --danger: #ef4444; }
+    * { box-sizing: border-box; font-family: 'DM Sans', Arial, sans-serif; }
+    body { margin: 0; padding: 14px; background: var(--navy); color: var(--white); min-height: 100vh; }
+    #loginBox { max-width: 360px; margin: 70px auto; background: var(--panel); padding: 28px 22px; border-radius: 14px; border: 1px solid rgba(246,197,46,0.35); text-align: center; box-shadow: 0 12px 32px rgba(0,0,0,0.4); }
+    #loginBox h2 { margin: 0 0 6px; color: var(--gold); font-size: 22px; }
+    #loginBox p { margin: 0 0 18px; color: var(--muted); font-size: 13px; }
+    #loginBox input { width: 100%; padding: 13px; margin-bottom: 14px; border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; background: #06152a; color: #fff; font-size: 16px; outline: none; }
+    #loginBox input:focus { border-color: var(--gold); }
+    #loginBox button { width: 100%; padding: 13px; background: linear-gradient(135deg, #ffe17a, #e7a900); color: #09182b; border: none; border-radius: 8px; font-size: 15px; font-weight: 800; cursor: pointer; }
+    #dashboard { display: none; max-width: 680px; margin: 0 auto; padding-bottom: 30px; }
+    .header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid rgba(246,197,46,0.25); }
+    .header h1 { margin: 0; font-size: 19px; color: var(--gold); }
+    .header-actions { display: flex; gap: 8px; }
+    .btn-sm { padding: 8px 13px; border: none; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .btn-refresh { background: var(--gold); color: #06152a; }
+    .btn-logout { background: rgba(255,255,255,0.12); color: #fff; }
+    .search-wrap { position: relative; margin-bottom: 12px; }
+    .search-wrap input { width: 100%; padding: 11px 38px 11px 14px; border-radius: 9px; border: 1px solid rgba(246,197,46,0.28); background: var(--panel); color: #fff; font-size: 14px; outline: none; }
+    .search-wrap input:focus { border-color: var(--gold); }
+    .search-clear { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: transparent; border: none; color: var(--muted); font-size: 16px; cursor: pointer; display: none; padding: 4px 7px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+    .tab { flex: 1; padding: 11px 8px; text-align: center; background: var(--panel); color: var(--muted); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 13px; }
+    .tab.active { background: var(--gold); color: #06152a; border-color: var(--gold); }
+    .card { background: var(--panel); padding: 16px; border-radius: 12px; margin-bottom: 12px; border: 1px solid rgba(246,197,46,0.2); box-shadow: 0 4px 14px rgba(0,0,0,0.25); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .name { font-size: 17px; font-weight: 800; color: #fff; }
+    .badge { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 800; }
+    .badge.Open { background: rgba(246,197,46,0.2); color: var(--gold); border: 1px solid rgba(246,197,46,0.4); }
+    .badge.Closed { background: rgba(40,167,69,0.2); color: #6ee7b7; border: 1px solid rgba(40,167,69,0.4); }
+    .contact-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 8px 0; }
+    .contact-link { display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 6px; font-size: 13px; font-weight: 700; text-decoration: none; }
+    .call-link { background: rgba(246,197,46,0.15); color: var(--gold); }
+    .wa-link { background: rgba(8,183,123,0.2); color: #5eead4; }
+    .details { margin: 10px 0; font-size: 13px; line-height: 1.6; color: #dce5f1; white-space: pre-line; background: rgba(6,21,42,0.55); padding: 10px 12px; border-radius: 8px; }
+    .date { font-size: 11px; color: var(--muted); margin-bottom: 12px; }
+    .card-actions { display: flex; gap: 8px; }
+    .action-btn { flex: 1; padding: 10px; border: none; border-radius: 7px; font-weight: 800; font-size: 13px; cursor: pointer; }
+    .btn-close { background: #14b886; color: #041d15; }
+    .btn-open { background: var(--gold); color: #06152a; }
+    .btn-delete { flex: 0 0 auto; padding: 10px 14px; background: rgba(239,68,68,0.16); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); border-radius: 7px; font-weight: 800; font-size: 13px; cursor: pointer; }
+    .btn-delete:hover { background: var(--danger); color: #fff; }
+    .empty { text-align: center; color: var(--muted); padding: 35px 10px; font-size: 14px; }
+  </style>
+</head>
+<body>
+
+  <div id="loginBox">
+    <h2>VINCE GO TRAVELS</h2>
+    <p>Admin Enquiry Dashboard</p>
+    <input type="password" id="adminPass" placeholder="Enter Admin Password" onkeydown="if(event.key==='Enter') checkLogin()">
+    <button onclick="checkLogin()">LOGIN</button>
+  </div>
+
+  <div id="dashboard">
+    <div class="header">
+      <h1>Enquiries Dashboard</h1>
+      <div class="header-actions">
+        <button class="btn-sm btn-refresh" onclick="loadEnquiries()">Refresh</button>
+        <button class="btn-sm btn-logout" onclick="logout()">Logout</button>
+      </div>
+    </div>
+
+    <div class="search-wrap">
+      <input type="search" id="searchInput" placeholder="Search by name, phone, pickup, drop, vehicle..." oninput="handleSearch()">
+      <button class="search-clear" id="clearSearchBtn" type="button" onclick="clearSearch()" aria-label="Clear search">✕</button>
+    </div>
+
+    <div class="tabs">
+      <div class="tab active" id="tabOpen" onclick="setFilter('Open')">Open (0)</div>
+      <div class="tab" id="tabClosed" onclick="setFilter('Closed')">Closed (0)</div>
+      <div class="tab" id="tabAll" onclick="setFilter('All')">All (0)</div>
+    </div>
+    <div id="list"><div class="empty">Loading enquiries...</div></div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'https://oohdzlslyuhwonsfqtxd.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_uw2P-wX620mCB3eHv4SzDA_mG5pW4YW';
+    const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    let allData = [];
+    let currentFilter = 'Open';
+    let searchQuery = '';
+
+    if (sessionStorage.getItem('vince_admin_ok') === '1') {
+      showDashboard();
+    }
+
+    function checkLogin() {
+      const pass = document.getElementById('adminPass').value;
+      if (pass === 'vince2026') {
+        sessionStorage.setItem('vince_admin_ok', '1');
+        showDashboard();
+      } else {
+        alert('Wrong Password');
+      }
+    }
+
+    function showDashboard() {
+      document.getElementById('loginBox').style.display = 'none';
+      document.getElementById('dashboard').style.display = 'block';
+      loadEnquiries();
+    }
+
+    function logout() {
+      sessionStorage.removeItem('vince_admin_ok');
+      location.reload();
+    }
+
+    function handleSearch() {
+      const input = document.getElementById('searchInput');
+      searchQuery = (input.value || '').trim().toLowerCase();
+      document.getElementById('clearSearchBtn').style.display = searchQuery ? 'block' : 'none';
+      renderList();
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      handleSearch();
+    }
+
+    async function loadEnquiries() {
+      document.getElementById('list').innerHTML = '<div class="empty">Loading...</div>';
+      const { data, error } = await db.from('enquiries').select('*').order('created_at', { ascending: false });
+      if (error) {
+        document.getElementById('list').innerHTML = '<div class="empty">Error loading data. Check Supabase table/RLS.</div>';
+        return;
+      }
+      allData = data || [];
+      renderList();
+    }
+
+    function setFilter(status) {
+      currentFilter = status;
+      document.getElementById('tabOpen').classList.toggle('active', status === 'Open');
+      document.getElementById('tabClosed').classList.toggle('active', status === 'Closed');
+      document.getElementById('tabAll').classList.toggle('active', status === 'All');
+      renderList();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    function renderList() {
+      const openCount = allData.filter(i => i.status !== 'Closed').length;
+      const closedCount = allData.filter(i => i.status === 'Closed').length;
+      document.getElementById('tabOpen').innerText = `Open (${openCount})`;
+      document.getElementById('tabClosed').innerText = `Closed (${closedCount})`;
+      document.getElementById('tabAll').innerText = `All (${allData.length})`;
+
+      const filtered = allData.filter(i => {
+        const statusOk = currentFilter === 'All'
+          ? true
+          : (currentFilter === 'Open' ? i.status !== 'Closed' : i.status === 'Closed');
+        if (!statusOk) return false;
+        if (!searchQuery) return true;
+        const haystack = `${i.name || ''} ${i.phone || ''} ${i.details || ''}`.toLowerCase();
+        return haystack.includes(searchQuery);
+      });
+
+      const listEl = document.getElementById('list');
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="empty">${searchQuery ? 'No matching enquiries found.' : 'No enquiries found.'}</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(item => {
+        const cleanPhone = String(item.phone || '').replace(/[^0-9+]/g, '');
+        const waPhone = cleanPhone.replace(/^\+/, '');
+        const isClosed = item.status === 'Closed';
+        return `
+          <div class="card">
+            <div class="card-top">
+              <span class="name">${escapeHtml(item.name || 'No Name')}</span>
+              <span class="badge ${isClosed ? 'Closed' : 'Open'}">${isClosed ? 'Closed' : 'Open'}</span>
+            </div>
+            <div class="contact-row">
+              <a class="contact-link call-link" href="tel:${escapeHtml(cleanPhone)}">☎ ${escapeHtml(item.phone || 'No Phone')}</a>
+              ${waPhone ? `<a class="contact-link wa-link" href="https://wa.me/${escapeHtml(waPhone)}" target="_blank" rel="noopener">WhatsApp ↗</a>` : ''}
+            </div>
+            <div class="details">${escapeHtml(item.details || '')}</div>
+            <div class="date">${new Date(item.created_at).toLocaleString('en-IN')}</div>
+            <div class="card-actions">
+              <button class="action-btn ${isClosed ? 'btn-open' : 'btn-close'}"
+                onclick="toggleStatus(${item.id}, '${isClosed ? 'Open' : 'Closed'}')">
+                ${isClosed ? 'Re-open Enquiry' : 'Mark as Closed'}
+              </button>
+              <button class="btn-delete" onclick="deleteEnquiry(${item.id})">Delete</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function toggleStatus(id, newStatus) {
+      const { error } = await db.from('enquiries').update({ status: newStatus }).eq('id', id);
+      if (!error) loadEnquiries();
+      else alert('Could not update status.');
+    }
+
+    async function deleteEnquiry(id) {
+      if (!confirm('Are you sure you want to delete this enquiry?')) return;
+      const { error } = await db.from('enquiries').delete().eq('id', id);
+      if (!error) loadEnquiries();
+      else alert('Could not delete enquiry. Check Supabase permissions.');
+    }
+  </script>
+</body>
+</html>

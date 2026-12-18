@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#06152a">
+  <title>Book Local Taxi | Vince Go Travels Vijayawada</title>
+  <meta name="description" content="Send a taxi booking enquiry to Vince Go Travels Vijayawada. Choose pickup, drop, date, time and vehicle; confirm your request on WhatsApp.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="booking-page">
+  <div class="topbar"><div class="wrap topbar-inner"><span>⌖ Nunna, Vijayawada – 521212</span><div class="top-right"><a href="tel:+919988775257">☎ +91 99887 75257</a><a href="tel:+919182812545">+91 91828 12545</a><button id="languageSwitch" class="language-switch" type="button" aria-label="Switch language"><b class="active">EN</b><b>తెలుగు</b></button></div></div></div>
+  <header class="site-header"><div class="wrap nav-wrap"><a class="brand" href="index.html"><span class="brand-emblem">VG<span>GO</span></span><span class="brand-name">VINCE <em>GO</em> TRAVELS<small>VIJAYAWADA</small></span></a><a class="nav-book" href="index.html" data-en="← Back to Website" data-te="← వెబ్‌సైట్‌కు వెళ్ళండి">← Back to Website</a></div></header>
+  <main class="booking-main">
+    <div class="booking-bg"></div>
+    <div class="wrap booking-layout">
+      <div class="booking-intro">
+        <span class="kicker" data-en="YOUR RIDE STARTS HERE" data-te="మీ ప్రయాణం ఇక్కడే మొదలవుతుంది">YOUR RIDE STARTS HERE</span>
+        <h1 data-en-html="Book Your <em>Local Taxi</em>" data-te-html="మీ <em>లోకల్ టాక్సీ</em> బుక్ చేయండి">Book Your <em>Local Taxi</em></h1>
+        <p data-en="Share your travel details and send your enquiry directly to Vince Go Travels on WhatsApp. Our team will contact you to confirm availability and the best quote." data-te="మీ ప్రయాణ వివరాలను ఇక్కడ నమోదు చేసి నేరుగా వాట్సాప్‌లో విన్స్ గో ట్రావెల్స్‌కు పంపండి. మా టీమ్ మీకు కాల్ చేసి లభ్యత మరియు ఉత్తమ ధరను తెలియజేస్తుంది.">Share your travel details and send your enquiry directly to Vince Go Travels on WhatsApp. Our team will contact you to confirm availability and the best quote.</p>
+        <div class="booking-promises"><span data-en="✓ 20 Years Experience" data-te="✓ 20 ఏళ్ల అనుభవం">✓ 20 Years Experience</span><span data-en="✓ Comfortable Vehicles" data-te="✓ సౌకర్యవంతమైన వాహనాలు">✓ Comfortable Vehicles</span><span data-en="✓ Local & Outstation Rides" data-te="✓ లోకల్ & అవుట్‌స్టేషన్ రైడ్స్">✓ Local & Outstation Rides</span></div>
+        <div class="booking-help"><b data-en="Need help booking?" data-te="బుకింగ్‌లో సహాయం కావాలా?">Need help booking?</b><a href="tel:+919988775257">+91 99887 75257</a><a href="tel:+919182812545">+91 91828 12545</a></div>
+      </div>
+      <form id="bookingForm" class="booking-card">
+        <div class="form-heading"><span data-en="01 / TRIP DETAILS" data-te="01 / ప్రయాణ వివరాలు">01 / TRIP DETAILS</span><h2 data-en="Plan your journey" data-te="మీ ప్రయాణాన్ని ప్లాన్ చేయండి">Plan your journey</h2><p data-en="Fields marked * are required." data-te="* గుర్తు ఉన్నవి తప్పనిసరిగా నింపాలి.">Fields marked * are required.</p></div>
+        <label><span data-en="Pickup location *" data-te="పికప్ ప్రాంతం *">Pickup location *</span><input name="pickup" id="pickup" placeholder="Enter pickup location" data-en-placeholder="Enter pickup location" data-te-placeholder="పికప్ ప్రాంతం రాయండి" required></label>
+        <label><span data-en="Drop location *" data-te="డ్రాప్ ప్రాంతం *">Drop location *</span><input name="drop" id="drop" placeholder="Where would you like to go?" data-en-placeholder="Where would you like to go?" data-te-placeholder="మీరు ఎక్కడికి వెళ్లాలనుకుంటున్నారు?" required></label>
+        <div class="form-row">
+          <label><span data-en="Pickup date *" data-te="ప్రయాణ తేదీ *">Pickup date *</span><input type="date" name="date" id="date" required></label>
+          <label><span data-en="Pickup time *" data-te="పికప్ సమయం *">Pickup time *</span><input type="time" name="time" id="time" required></label>
+        </div>
+        <div class="form-row">
+          <label><span data-en="Passengers" data-te="ప్రయాణికులు">Passengers</span><select name="passengers" id="passengers"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8+</option></select></label>
+          <label><span data-en="Trip type" data-te="ట్రిప్ రకం">Trip type</span><select name="trip" id="trip">
+            <option value="Local Taxi" data-en="Local Taxi" data-te="లోకల్ టాక్సీ">Local Taxi</option>
+            <option value="Airport Transfer" data-en="Airport Transfer" data-te="ఎయిర్‌పోర్ట్ ట్రాన్స్‌ఫర్">Airport Transfer</option>
+            <option value="Outstation One Way" data-en="Outstation One Way" data-te="అవుట్‌స్టేషన్ వన్-వే">Outstation One Way</option>
+            <option value="Outstation Round Trip" data-en="Outstation Round Trip" data-te="అవుట్‌స్టేషన్ రౌండ్ ట్రిప్">Outstation Round Trip</option>
+            <option value="Family Travel" data-en="Family Travel" data-te="కుటుంబ ప్రయాణం">Family Travel</option>
+            <option value="Wedding / Event" data-en="Wedding / Event" data-te="పెళ్లి / ఈవెంట్">Wedding / Event</option>
+            <option value="Corporate Travel" data-en="Corporate Travel" data-te="కార్పొరేట్ ట్రావెల్">Corporate Travel</option>
+          </select></label>
+        </div>
+        <label><span data-en="Choose your vehicle" data-te="వాహనాన్ని ఎంచుకోండి">Choose your vehicle</span><select name="vehicle" id="vehicle">
+          <option value="Any suitable vehicle" data-en="Any suitable vehicle" data-te="ఏదైనా అనుకూలమైన వాహనం">Any suitable vehicle</option>
+          <option value="Toyota Innova Crysta">Toyota Innova Crysta</option>
+          <option value="Maruti Suzuki Ertiga">Maruti Suzuki Ertiga</option>
+          <option value="Maruti Swift Dzire">Maruti Swift Dzire</option>
+          <option value="Mahindra Thar">Mahindra Thar</option>
+          <option value="Luxury Car" data-en="Luxury Car" data-te="లగ్జరీ కార్">Luxury Car</option>
+          <option value="Mini Bus / Tempo Traveller" data-en="Mini Bus / Tempo Traveller" data-te="మినీ బస్ / టెంపో ట్రావెలర్">Mini Bus / Tempo Traveller</option>
+        </select></label>
+        <label><span data-en="Your name *" data-te="మీ పేరు *">Your name *</span><input name="customer" id="customer" placeholder="Enter your name" data-en-placeholder="Enter your name" data-te-placeholder="మీ పేరు రాయండి" required></label>
+        <label><span data-en="Mobile number *" data-te="మొబైల్ నంబర్ *">Mobile number *</span><input name="mobile" id="mobile" type="tel" inputmode="tel" pattern="[0-9+() -]{10,}" placeholder="Your contact number" data-en-placeholder="Your contact number" data-te-placeholder="మీ ఫోన్ నంబర్" required></label>
+        <label><span data-en="Additional notes" data-te="అదనపు వివరాలు">Additional notes</span><textarea name="notes" id="notes" rows="3" placeholder="Extra luggage, return trip, special request..." data-en-placeholder="Extra luggage, return trip, special request..." data-te-placeholder="అదనపు లగేజ్, రిటర్న్ ట్రిప్ లేదా ప్రత్యేక సూచనలు..."></textarea></label>
+        <button class="btn gold submit-booking" id="submitBookingBtn" type="submit" data-en="SEND BOOKING ENQUIRY ON WHATSAPP ↗" data-te="వాట్సాప్‌లో బుకింగ్ ఎంక్వైరీ పంపండి ↗">SEND BOOKING ENQUIRY ON WHATSAPP ↗</button>
+        <small class="form-note" data-en="This is a booking enquiry, not an instant driver assignment. Your ride is confirmed after our team contacts you." data-te="ఇది బుకింగ్ ఎంక్వైరీ మాత్రమే. మా టీమ్ మిమ్మల్ని సంప్రదించి నిర్ధారించిన తర్వాత మీ రైడ్ కన్ఫర్మ్ అవుతుంది.">This is a booking enquiry, not an instant driver assignment. Your ride is confirmed after our team contacts you.</small>
+      </form>
+    </div>
+  </main>
+  <footer class="booking-footer"><div class="wrap"><span>© <span id="year"></span> Vince Go Travels Vijayawada</span><span data-en="Go With Confidence. Your Journey Is Our Responsibility." data-te="నమ్మకంతో ప్రయాణించండి. మీ ప్రయాణం మా బాధ్యత.">Go With Confidence. Your Journey Is Our Responsibility.</span><a href="index.html" data-en="Return to homepage ↑" data-te="హోమ్‌పేజీకి వెళ్ళండి ↑">Return to homepage ↑</a></div></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+</body>
+</html>
